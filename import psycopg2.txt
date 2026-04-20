@@ -1,0 +1,51 @@
+import psycopg2 #essa biblioteca faz a conecção com o banco de dados, estaremos utilizando o render.
+
+def conectar():
+  conn = psycopg2.connect( #este codico vai acessar o bando do professor no render
+      host='dpg-d7c3iksp3tds739lt15g-a.oregon-postgres.render.com',
+      dbname='dbpitnoite',
+      user='dbpitnoite_user',
+      password='hEI32XQ8SBPhAYHmHWjTWiyPD450whmp',
+      port=5432,
+  )
+  return conn
+
+  print(conn)
+
+#este codico vai acessar o meu banco no render
+"""
+      host = 'dpg-d7j9oobeo5us73a2mmjg-a.oregon-postgres.render.com',
+      dbname = 'dbpinoite',
+      user = 'dbpinoite_user',
+      passaword = 'zo13bHNSoX1p8wJ8NQ8kuXQmDLjLNmbW',
+      port = 5432,
+"""
+
+
+_________________________________________________________________________________________________________________
+
+def consultar_departamentos(conn):
+  cur = conn.cursor() #responsavel por buscar os dados no banco de dados
+
+  cur.execute("select * from public.departments;") #atraves do cursor é executado o comando sql
+  rows = cur.fetchall() #pegue todos os registros e me traga tudo
+
+  try: #usado para diagnosticar o mal funcionamento das concultas
+    print(rows)
+
+    print("\nDepartamentos:")
+    for row in rows:
+      print(f"ID: {row[0]} | Nome: {row[1]}")
+  except Exception as e: #exibe as execeções de erros, ou quanto tempo extora
+    print(f"Erro ao consultar departamento: {e}")
+  finally: #finaliza o try
+    cur.close()
+
+__________________________________________________________________________________________________________________
+
+#Principal
+if __name__ == '__main__':
+  conn = conectar()
+  consultar_departamentos(conn)
+
+#  print(conn)
